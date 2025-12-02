@@ -1,0 +1,53 @@
+import streamlit as st
+import random
+import os
+from datetime import datetime
+
+# Function to load writing prompts
+def load_prompts():
+    prompts = [
+        "Write about a time you overcame a challenge.",
+        "If you could visit any place in the world, where would you go and why?",
+        "Describe your favorite childhood memory.",
+        "What would life be like if humans could fly?",
+        "Imagine a world where animals could speak. Write a conversation with your pet."
+    ]
+    return random.choice(prompts)
+
+# Function to save user's story to a file
+def save_story(story):
+    # Create a folder to save stories if it doesn't exist
+    if not os.path.exists("stories"):
+        os.makedirs("stories")
+
+    # Generate a file name with current date and time
+    filename = f"stories/story_{datetime.now().strftime('%Y-%m-%d_%H-%M-%S')}.txt"
+    
+    # Save the user's story in a text file
+    with open(filename, "w") as f:
+        f.write(story)
+    
+    st.success("Your story has been saved!")
+
+# Streamlit layout and interaction
+def main():
+    st.title("Creative Writing Activity")
+    st.write("Welcome! This activity will help you write creative short stories based on prompts.")
+    
+    # Show a random prompt
+    prompt = load_prompts()
+    st.subheader("Writing Prompt:")
+    st.write(prompt)
+    
+    # Text area for user to write their story
+    user_story = st.text_area("Write your story here:")
+
+    # Button to submit the story
+    if st.button("Submit"):
+        if user_story:
+            save_story(user_story)
+        else:
+            st.error("Please write a story before submitting!")
+
+if __name__ == "__main__":
+    main()
